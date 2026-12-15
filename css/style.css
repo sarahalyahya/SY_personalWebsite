@@ -419,6 +419,29 @@ nav a:focus-visible {
   color: var(--c);
 }
 
+/* arrow after titles of links that leave the site */
+a.entry[href^="http"] .entry-title::after,
+.entry-title a[href^="http"]::after {
+  content: "↗";
+  content: "↗" / "(opens external site)";
+  display: inline-block;
+  vertical-align: 0.15em;
+  margin-left: 0.25em;
+  padding-bottom: 0.2em;
+  font-size: 1em;
+  font-weight: 400;
+  color: var(--ink-dim);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+/* nudge the arrow up-right on hover */
+a.entry[href^="http"]:hover .entry-title::after,
+.entry-title a[href^="http"]:hover::after {
+  transform: translate(2px, -2px);
+  color: var(--c);
+}
+
+
 .entry-year {
   font-family: var(--mono);
   font-size: 0.72rem;
